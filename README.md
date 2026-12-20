@@ -488,11 +488,13 @@ The multi-tier corpus benchmark runner (`benchmarks/corpus_benchmark.cpp`) evalu
 
 ### Aggregate Performance Table:
 
+"Solved/Valid" counts fixtures whose first solution passed the independent validator. It does not mean uniqueness was proven: the 128×128 Queens fixture stops on its search budget and reports `INCONCLUSIVE`, so its tier has no meaningful average time. The benchmark binary prints the `INCONCLUSIVE` count per tier in its own column. Timings are from one machine and one run.
+
 | Game | Tier | Puzzles | Solved/Valid | 1st Sol Time | Verif Nodes | Verif Time | Formal Problem Formulation |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---|
 | **Queens** | Easy | 3 | 3/3 (100%) | 0.059 ms | 18.0 | 0.039 ms | $N$-Queens on Connected Color Regions with $L_\infty \ge 2$ Chebyshev Separation |
 | **Queens** | Medium | 3 | 3/3 (100%) | 0.129 ms | 23.7 | 0.095 ms | $N$-Queens on Connected Color Regions with $L_\infty \ge 2$ Chebyshev Separation |
-| **Queens** | Hard | 3 | 3/3 (100%) | 30.507 ms | 285.0 | 22.473 ms | $N$-Queens on Connected Color Regions with $L_\infty \ge 2$ Chebyshev Separation |
+| **Queens** | Hard | 3 | 3/3 valid first solution; 1 uniqueness check `INCONCLUSIVE` (128×128) | budget-bound | budget-bound | budget-bound | $N$-Queens on Connected Color Regions with $L_\infty \ge 2$ Chebyshev Separation |
 | **Mini Sudoku** | Easy | 3 | 3/3 (100%) | 0.233 ms | 1.0 | 0.233 ms | $6\times 6$ Latin Square with $2\times 3$ Box Constraints & Preserved Givens |
 | **Mini Sudoku** | Medium | 3 | 3/3 (100%) | 0.139 ms | 1.0 | 0.139 ms | $6\times 6$ Latin Square with $2\times 3$ Box Constraints & Preserved Givens |
 | **Mini Sudoku** | Hard | 3 | 3/3 (100%) | 0.264 ms | 2.0 | 0.264 ms | $6\times 6$ Latin Square with $2\times 3$ Box Constraints & Preserved Givens (Branches) |

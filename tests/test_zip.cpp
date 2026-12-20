@@ -25,19 +25,19 @@ void test_zip_parser() {
     assert(b.checkpoint_at(2, 0) == 3);
     assert(b.checkpoint_at(3, 3) == 4);
     assert(b.checkpoint_at(3, 0) == 5);
-    assert(b.checkpoint_pos(1) == Position(0, 0));
-    assert(b.checkpoint_pos(2) == Position(0, 3));
-    assert(b.checkpoint_pos(3) == Position(2, 0));
-    assert(b.checkpoint_pos(4) == Position(3, 3));
-    assert(b.checkpoint_pos(5) == Position(3, 0));
+    assert((b.checkpoint_pos(1) == Position{0, 0}));
+    assert((b.checkpoint_pos(2) == Position{0, 3}));
+    assert((b.checkpoint_pos(3) == Position{2, 0}));
+    assert((b.checkpoint_pos(4) == Position{3, 3}));
+    assert((b.checkpoint_pos(5) == Position{3, 0}));
 
     // Walls in 4x4
     assert(b.has_h_wall(0, 0));
     assert(b.has_h_wall(0, 1));
     assert(b.has_h_wall(0, 2));
     assert(!b.has_h_wall(0, 3));
-    assert(!b.can_move(Position(0, 0), Position(1, 0)));
-    assert(b.can_move(Position(0, 3), Position(1, 3)));
+    assert((!b.can_move(Position{0, 0}, Position{1, 0})));
+    assert((b.can_move(Position{0, 3}, Position{1, 3})));
 
     // Test malformed: missing checkpoint 2
     auto malformed_res = ZipBoard::load_from_file("fixtures/zip_malformed.txt");

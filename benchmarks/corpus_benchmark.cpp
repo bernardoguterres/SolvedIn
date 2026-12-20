@@ -284,13 +284,14 @@ int main(int argc, char* argv[]) {
               << "                    AGGREGATED PERFORMANCE BY TIER                      \n"
               << "========================================================================\n\n";
 
-    std::cout << "| Game | Tier | Puzzles | Solved/Valid | 1st Sol Time | Verif Nodes | Verif Time | Problem Formulation |\n"
-              << "|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---|\n";
+    std::cout << "| Game | Tier | Puzzles | Valid | Inconclusive | 1st Sol Time | Verif Nodes | Verif Time | Problem Formulation |\n"
+              << "|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---|\n";
 
     for (const auto& game : games) {
         for (const auto& tier : tiers) {
             size_t count = 0;
             size_t valid_count = 0;
+            size_t inconclusive_count = 0;
             size_t total_nodes = 0;
             double total_time = 0.0;
             double total_first_time = 0.0;
@@ -299,6 +300,7 @@ int main(int argc, char* argv[]) {
                 if (r.game == game && r.tier == tier) {
                     count++;
                     if (r.valid && (r.status != "PARSE_ERROR")) valid_count++;
+                    if (r.status == "INCONCLUSIVE") inconclusive_count++;
                     total_nodes += r.nodes;
                     total_time += r.elapsed_ms;
                     total_first_time += r.first_ms;
@@ -311,6 +313,7 @@ int main(int argc, char* argv[]) {
                 double avg_first_time = total_first_time / count;
                 std::cout << "| " << game << " | " << tier << " | " << count << " | "
                           << valid_count << "/" << count << " | "
+                          << inconclusive_count << " | "
                           << std::fixed << std::setprecision(3) << avg_first_time << " ms | "
                           << std::fixed << std::setprecision(1) << avg_nodes << " | "
                           << std::fixed << std::setprecision(3) << avg_time << " ms | "
