@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "Linux GCC 11", os: ubuntu-22.04, cxx: g++-11 }
+          - { name: "Linux GCC 13", os: ubuntu-24.04, cxx: g++-13 }
+          - { name: "Linux Clang 18", os: ubuntu-24.04, cxx: clang++-18 }
+          - { name: "macOS Apple Clang", os: macos-latest, cxx: clang++ }
+          - { name: "Linux GCC 13 ASan+UBSan", os: ubuntu-24.04, cxx: g++-13, sanitizers: "ON" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: >
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+          -DENABLE_SANITIZERS=${{ matrix.sanitizers || 'OFF' }}
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
