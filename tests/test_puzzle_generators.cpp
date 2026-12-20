@@ -16,6 +16,8 @@
 #include <cstdlib>
 #include <iostream>
 #include <string>
+#include <tuple>
+#include <vector>
 
 #define CHECK_ASSERT(expr) \
     do { \
