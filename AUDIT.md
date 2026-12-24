@@ -648,7 +648,7 @@ python3 compare_versions.py ../../fixtures/crossclimb_clue/holdout3_results_v1.j
 
 ### 8.2 Systematic debugging of the v2 phrase rule, and holdout 4 (2026-11-10)
 
-Method: the Superpowers *systematic-debugging* skill (plugin v7.0.0 from the official Claude Code marketplace, installed at local scope in this working copy only). The skill requires root cause, then pattern, then a single hypothesis, then a failing test, then one fix, then verification.
+Method: systematic debugging, in a fixed order: root cause, then pattern, then a single hypothesis, then a failing test, then one fix, then verification.
 
 **Defect.** v2 pushed correct ladders down on holdout 3 (§8.1). For example, #660 dropped from rank 1 to rank 2.
 
@@ -670,7 +670,7 @@ Method: the Superpowers *systematic-debugging* skill (plugin v7.0.0 from the off
 - **Fix 2 (same root cause, corrected entry boundary).** An entry may open with "a", "an", "the" or "be". The four cases were added to the test first and failed. With the fix, the test passes 9/9:
   - the rule credits 4 of 5 published pairs on the development set (the lost one is the accidental match);
   - it credits 26 of 1,245 wrong pairs, down from 64. Most of the remaining 26 are real phrases that aren't that puzzle's answer, such as "fine line", "give rise" and "save face".
-- **Stopped at two attempts**, as the skill requires.
+- **Stopped at two attempts**, as that method requires.
 
 The fix is `XC_VERSION=2.1`. It differs from v2 only in `phrase_in_sections`; `XC_VERSION=2` still reproduces §8.1.
 
